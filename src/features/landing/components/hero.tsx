@@ -1,5 +1,5 @@
-import { Link } from "react-router-dom"
 import { CheckIcon, StarIcon } from "lucide-react"
+import { Link } from "react-router-dom"
 
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader } from "@/components/ui/card"
@@ -40,8 +40,7 @@ function QuizCardMock() {
         </CardContent>
       </Card>
       <div className="absolute -right-4 -top-4 flex items-center gap-1 rounded-full bg-accent px-3 py-1 text-xs font-medium text-accent-foreground shadow-md">
-        <StarIcon className="size-3.5 fill-current" />
-        6 in a row
+        <StarIcon className="size-3.5 fill-current" />6 in a row
       </div>
     </div>
   )
@@ -59,7 +58,11 @@ export function Hero() {
           yourself with — so you find out what stuck before it counts.
         </p>
         <div className="flex flex-wrap gap-3">
-          <Button size="lg" nativeButton={false} render={<Link to="/sign-up" />}>
+          <Button
+            size="lg"
+            nativeButton={false}
+            render={<Link to="/sign-up" />}
+          >
             Get started
           </Button>
           <Button

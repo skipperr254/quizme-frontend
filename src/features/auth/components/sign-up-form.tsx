@@ -1,19 +1,20 @@
+import { zodResolver } from "@hookform/resolvers/zod"
+import { Loader2Icon, MailCheckIcon } from "lucide-react"
 import { useState } from "react"
 import { useForm } from "react-hook-form"
-import { zodResolver } from "@hookform/resolvers/zod"
 import { useNavigate } from "react-router-dom"
 import { toast } from "sonner"
 import { z } from "zod"
-import { Loader2Icon, MailCheckIcon } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
-import { Input } from "@/components/ui/input"
 import {
   Field,
   FieldError,
   FieldGroup,
   FieldLabel,
 } from "@/components/ui/field"
+import { Input } from "@/components/ui/input"
+
 import { signUpWithEmail, toFriendlyAuthMessage } from "../api/auth-service"
 import { PasswordInput } from "./password-input"
 
@@ -32,7 +33,9 @@ type SignUpValues = z.infer<typeof signUpSchema>
 export function SignUpForm() {
   const navigate = useNavigate()
   const [submitError, setSubmitError] = useState<string | null>(null)
-  const [confirmationEmail, setConfirmationEmail] = useState<string | null>(null)
+  const [confirmationEmail, setConfirmationEmail] = useState<string | null>(
+    null,
+  )
 
   const {
     register,
@@ -46,7 +49,7 @@ export function SignUpForm() {
       const { confirmedImmediately } = await signUpWithEmail(
         values.email,
         values.password,
-        values.fullName
+        values.fullName,
       )
 
       if (confirmedImmediately) {
@@ -70,8 +73,10 @@ export function SignUpForm() {
           <p className="font-medium">Check your inbox</p>
           <p className="text-sm text-muted-foreground">
             We've sent a confirmation link to{" "}
-            <span className="font-medium text-foreground">{confirmationEmail}</span>.
-            Follow it to activate your account.
+            <span className="font-medium text-foreground">
+              {confirmationEmail}
+            </span>
+            . Follow it to activate your account.
           </p>
         </div>
       </div>
@@ -89,7 +94,9 @@ export function SignUpForm() {
             aria-invalid={Boolean(errors.fullName)}
             {...register("fullName")}
           />
-          <FieldError errors={errors.fullName ? [errors.fullName] : undefined} />
+          <FieldError
+            errors={errors.fullName ? [errors.fullName] : undefined}
+          />
         </Field>
 
         <Field data-invalid={Boolean(errors.email)}>
@@ -112,7 +119,9 @@ export function SignUpForm() {
             aria-invalid={Boolean(errors.password)}
             {...register("password")}
           />
-          <FieldError errors={errors.password ? [errors.password] : undefined} />
+          <FieldError
+            errors={errors.password ? [errors.password] : undefined}
+          />
         </Field>
 
         {submitError && (

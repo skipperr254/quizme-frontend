@@ -1,10 +1,11 @@
 import { HammerIcon } from "lucide-react"
 
 import { useAuth } from "@/features/auth/context/use-auth"
+import { getFirstName } from "@/features/auth/utils"
 
 export function DashboardPage() {
   const { user } = useAuth()
-  const firstName = (user?.user_metadata?.full_name as string | undefined)?.split(" ")[0]
+  const firstName = user ? getFirstName(user) : undefined
 
   return (
     <div className="flex flex-1 flex-col items-center justify-center gap-4 px-4 py-24 text-center">
@@ -16,8 +17,8 @@ export function DashboardPage() {
         {firstName ? `Good to see you, ${firstName}.` : "Good to see you."}
       </h1>
       <p className="max-w-sm text-muted-foreground">
-        Your dashboard is coming soon — this is where your quizzes and
-        progress will live.
+        Your dashboard is coming soon — this is where your quizzes and progress
+        will live.
       </p>
     </div>
   )

@@ -8,7 +8,8 @@ import { SignInPage } from "@/features/auth/pages/sign-in-page"
 import { SignUpPage } from "@/features/auth/pages/sign-up-page"
 import { DashboardPage } from "@/features/dashboard/pages/dashboard-page"
 import { LandingPage } from "@/features/landing/pages/landing-page"
-import { NotFoundPage } from "@/components/not-found-page"
+
+import { NotFoundPage } from "./not-found-page"
 import { RootLayout } from "./root-layout"
 
 export const router = createBrowserRouter([

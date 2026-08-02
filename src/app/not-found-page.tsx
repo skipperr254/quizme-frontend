@@ -1,5 +1,5 @@
-import { Link } from "react-router-dom"
 import { CompassIcon } from "lucide-react"
+import { Link } from "react-router-dom"
 
 import { Button } from "@/components/ui/button"
 

@@ -1,10 +1,10 @@
+import { zodResolver } from "@hookform/resolvers/zod"
+import { Loader2Icon, TriangleAlertIcon } from "lucide-react"
 import { useEffect, useState } from "react"
 import { useForm } from "react-hook-form"
-import { zodResolver } from "@hookform/resolvers/zod"
 import { Link, useNavigate } from "react-router-dom"
 import { toast } from "sonner"
 import { z } from "zod"
-import { Loader2Icon, TriangleAlertIcon } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
 import {
@@ -14,6 +14,7 @@ import {
   FieldLabel,
 } from "@/components/ui/field"
 import { supabase } from "@/lib/supabase"
+
 import { toFriendlyAuthMessage, updatePassword } from "../api/auth-service"
 import { PasswordInput } from "./password-input"
 
@@ -33,20 +34,23 @@ type LinkStatus = "verifying" | "ready" | "invalid"
 
 export function ResetPasswordForm() {
   const navigate = useNavigate()
-  const [linkStatus, setLinkStatus] = useState<LinkStatus>("verifying")
+  // Supabase encodes an expired/used recovery link as an error hash instead
+  // of establishing a session, so we can catch that case immediately.
+  const [linkStatus, setLinkStatus] = useState<LinkStatus>(() =>
+    window.location.hash.includes("error=") ? "invalid" : "verifying",
+  )
   const [submitError, setSubmitError] = useState<string | null>(null)
 
   const {
     register,
     handleSubmit,
     formState: { errors, isSubmitting },
-  } = useForm<ResetPasswordValues>({ resolver: zodResolver(resetPasswordSchema) })
+  } = useForm<ResetPasswordValues>({
+    resolver: zodResolver(resetPasswordSchema),
+  })
 
   useEffect(() => {
-    // Supabase encodes an expired/used recovery link as an error hash instead
-    // of establishing a session, so we can catch that case immediately.
     if (window.location.hash.includes("error=")) {
-      setLinkStatus("invalid")
       return
     }
 
@@ -59,7 +63,9 @@ export function ResetPasswordForm() {
     })
 
     const timeout = window.setTimeout(() => {
-      setLinkStatus((current) => (current === "verifying" ? "invalid" : current))
+      setLinkStatus((current) =>
+        current === "verifying" ? "invalid" : current,
+      )
     }, 4000)
 
     return () => {
@@ -122,11 +128,15 @@ export function ResetPasswordForm() {
             aria-invalid={Boolean(errors.password)}
             {...register("password")}
           />
-          <FieldError errors={errors.password ? [errors.password] : undefined} />
+          <FieldError
+            errors={errors.password ? [errors.password] : undefined}
+          />
         </Field>
 
         <Field data-invalid={Boolean(errors.confirmPassword)}>
-          <FieldLabel htmlFor="confirmPassword">Confirm new password</FieldLabel>
+          <FieldLabel htmlFor="confirmPassword">
+            Confirm new password
+          </FieldLabel>
           <PasswordInput
             id="confirmPassword"
             autoComplete="new-password"
@@ -134,7 +144,9 @@ export function ResetPasswordForm() {
             {...register("confirmPassword")}
           />
           <FieldError
-            errors={errors.confirmPassword ? [errors.confirmPassword] : undefined}
+            errors={
+              errors.confirmPassword ? [errors.confirmPassword] : undefined
+            }
           />
         </Field>
 

@@ -1,5 +1,5 @@
-import { Navigate, Outlet } from "react-router-dom"
 import { Loader2Icon } from "lucide-react"
+import { Navigate, Outlet } from "react-router-dom"
 
 import { useAuth } from "../context/use-auth"
 

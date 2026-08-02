@@ -1,7 +1,8 @@
-import { useEffect, useState, type ReactNode } from "react"
 import type { Session, User } from "@supabase/supabase-js"
+import { type ReactNode, useEffect, useState } from "react"
 
 import { supabase } from "@/lib/supabase"
+
 import { signOut as signOutRequest } from "../api/auth-service"
 import type { AuthContextValue } from "../types"
 import { AuthContext } from "./context"

@@ -7,8 +7,11 @@ const supabasePublishableKey = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY
 
 if (!supabaseUrl || !supabasePublishableKey) {
   throw new Error(
-    "Missing Supabase environment variables. Copy .env.example to .env.local and fill in VITE_SUPABASE_URL and VITE_SUPABASE_PUBLISHABLE_KEY."
+    "Missing Supabase environment variables. Copy .env.example to .env.local and fill in VITE_SUPABASE_URL and VITE_SUPABASE_PUBLISHABLE_KEY.",
   )
 }
 
-export const supabase = createClient<Database>(supabaseUrl, supabasePublishableKey)
+export const supabase = createClient<Database>(
+  supabaseUrl,
+  supabasePublishableKey,
+)

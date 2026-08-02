@@ -2,6 +2,7 @@ import { Link } from "react-router-dom"
 
 import { Button } from "@/components/ui/button"
 import { useAuth } from "@/features/auth/context/use-auth"
+
 import { BrandMark } from "./brand-mark"
 import { UserMenu } from "./user-menu"
 
@@ -19,7 +20,11 @@ export function Navbar() {
               <UserMenu user={user} />
             ) : (
               <>
-                <Button variant="ghost" nativeButton={false} render={<Link to="/sign-in" />}>
+                <Button
+                  variant="ghost"
+                  nativeButton={false}
+                  render={<Link to="/sign-in" />}
+                >
                   Sign in
                 </Button>
                 <Button nativeButton={false} render={<Link to="/sign-up" />}>

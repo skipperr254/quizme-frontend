@@ -1,19 +1,20 @@
+import { zodResolver } from "@hookform/resolvers/zod"
+import { Loader2Icon } from "lucide-react"
 import { useState } from "react"
 import { useForm } from "react-hook-form"
-import { zodResolver } from "@hookform/resolvers/zod"
 import { Link, useNavigate } from "react-router-dom"
 import { toast } from "sonner"
 import { z } from "zod"
-import { Loader2Icon } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
-import { Input } from "@/components/ui/input"
 import {
   Field,
   FieldError,
   FieldGroup,
   FieldLabel,
 } from "@/components/ui/field"
+import { Input } from "@/components/ui/input"
+
 import { signInWithEmail, toFriendlyAuthMessage } from "../api/auth-service"
 import { PasswordInput } from "./password-input"
 
@@ -80,7 +81,9 @@ export function SignInForm() {
             aria-invalid={Boolean(errors.password)}
             {...register("password")}
           />
-          <FieldError errors={errors.password ? [errors.password] : undefined} />
+          <FieldError
+            errors={errors.password ? [errors.password] : undefined}
+          />
         </Field>
 
         {submitError && (

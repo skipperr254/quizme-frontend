@@ -1,18 +1,22 @@
+import { zodResolver } from "@hookform/resolvers/zod"
+import { Loader2Icon, MailCheckIcon } from "lucide-react"
 import { useState } from "react"
 import { useForm } from "react-hook-form"
-import { zodResolver } from "@hookform/resolvers/zod"
 import { z } from "zod"
-import { Loader2Icon, MailCheckIcon } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
-import { Input } from "@/components/ui/input"
 import {
   Field,
   FieldError,
   FieldGroup,
   FieldLabel,
 } from "@/components/ui/field"
-import { requestPasswordReset, toFriendlyAuthMessage } from "../api/auth-service"
+import { Input } from "@/components/ui/input"
+
+import {
+  requestPasswordReset,
+  toFriendlyAuthMessage,
+} from "../api/auth-service"
 
 const forgotPasswordSchema = z.object({
   email: z
@@ -32,7 +36,9 @@ export function ForgotPasswordForm() {
     register,
     handleSubmit,
     formState: { errors, isSubmitting },
-  } = useForm<ForgotPasswordValues>({ resolver: zodResolver(forgotPasswordSchema) })
+  } = useForm<ForgotPasswordValues>({
+    resolver: zodResolver(forgotPasswordSchema),
+  })
 
   async function onSubmit(values: ForgotPasswordValues) {
     setSubmitError(null)

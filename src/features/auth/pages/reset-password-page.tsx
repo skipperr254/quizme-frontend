@@ -11,7 +11,10 @@ export function ResetPasswordPage() {
       footer={
         <>
           Back to{" "}
-          <Link to="/sign-in" className="font-medium text-primary hover:underline">
+          <Link
+            to="/sign-in"
+            className="font-medium text-primary hover:underline"
+          >
             sign in
           </Link>
         </>

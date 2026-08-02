@@ -11,7 +11,10 @@ export function SignInPage() {
       footer={
         <>
           New here?{" "}
-          <Link to="/sign-up" className="font-medium text-primary hover:underline">
+          <Link
+            to="/sign-up"
+            className="font-medium text-primary hover:underline"
+          >
             Create an account
           </Link>
         </>

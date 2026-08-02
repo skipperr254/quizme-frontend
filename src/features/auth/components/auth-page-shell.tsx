@@ -1,5 +1,6 @@
 import type { ReactNode } from "react"
 
+import { BrandMark } from "@/components/layout/brand-mark"
 import {
   Card,
   CardContent,
@@ -7,7 +8,6 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card"
-import { BrandMark } from "@/components/layout/brand-mark"
 
 export function AuthPageShell({
   title,

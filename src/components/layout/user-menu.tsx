@@ -1,7 +1,7 @@
+import type { User } from "@supabase/supabase-js"
+import { LogOutIcon } from "lucide-react"
 import { useNavigate } from "react-router-dom"
 import { toast } from "sonner"
-import { LogOutIcon } from "lucide-react"
-import type { User } from "@supabase/supabase-js"
 
 import { Avatar, AvatarFallback } from "@/components/ui/avatar"
 import {
@@ -14,18 +14,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
 import { useAuth } from "@/features/auth/context/use-auth"
-
-function getInitials(user: User): string {
-  const fullName = (user.user_metadata?.full_name as string | undefined)?.trim()
-  if (fullName) {
-    const parts = fullName.split(/\s+/)
-    const first = parts[0]?.[0] ?? ""
-    const last = parts.length > 1 ? (parts[parts.length - 1]?.[0] ?? "") : ""
-    const initials = `${first}${last}`.toUpperCase()
-    if (initials) return initials
-  }
-  return user.email?.[0]?.toUpperCase() ?? "?"
-}
+import { getFullName, getInitials } from "@/features/auth/utils"
 
 export function UserMenu({ user }: { user: User }) {
   const { signOut } = useAuth()
@@ -43,7 +32,7 @@ export function UserMenu({ user }: { user: User }) {
     }
   }
 
-  const fullName = user.user_metadata?.full_name as string | undefined
+  const fullName = getFullName(user)
 
   return (
     <DropdownMenu>
@@ -58,8 +47,14 @@ export function UserMenu({ user }: { user: User }) {
         <DropdownMenuGroup>
           <DropdownMenuLabel className="font-normal">
             <div className="flex flex-col gap-0.5">
-              {fullName && <span className="text-sm font-medium text-foreground">{fullName}</span>}
-              <span className="truncate text-xs text-muted-foreground">{user.email}</span>
+              {fullName && (
+                <span className="text-sm font-medium text-foreground">
+                  {fullName}
+                </span>
+              )}
+              <span className="truncate text-xs text-muted-foreground">
+                {user.email}
+              </span>
             </div>
           </DropdownMenuLabel>
         </DropdownMenuGroup>
